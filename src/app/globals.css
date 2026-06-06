@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+
+@theme {
+  --color-: ;
+}
+
+@layer theme {
+  :root,
+  :host {
+    @variant dark {
+    }
+  }
+}
+
+/* داخل globals.css یا style مختص صفحه */
+@media print {
+  body * {
+    visibility: hidden; /* همه چیز مخفی میشه */
+  }
+
+  .printable,
+  .printable * {
+    visibility: visible; /* فقط جدول چاپ میشه */
+  }
+
+  .printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  /* حفظ رنگ‌ها */
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.rmdp-container {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* scroll bar */
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 5px; 
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent; 
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1; 
+    border-radius: 20px;
+}
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; 
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #475569; 
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #64748b; 
+  }
+}
